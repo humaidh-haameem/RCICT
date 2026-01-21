@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCICT 2026 | Research Conference on Advances in ICT</title>
+    <link rel="icon" type="image/png"
+        href="https://fts.vau.ac.lk/rcaict2025/wp-content/uploads/2025/05/Conference-Logo-V4-03-size-change-292x300.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #00f2ea;
+            --secondary: #ff0050;
+            --accent: #ffd700;
+            --background: #050510;
+            --surface: rgba(255, 255, 255, 0.05);
+            --surface-hover: rgba(255, 255, 255, 0.1);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --glass: rgba(10, 10, 20, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(0, 242, 234, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 80, 0.05), transparent 25%);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::selection {
+            background: var(--primary);
+            color: black;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(5, 5, 16, 0.9);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text span:first-child {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span:last-child {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+            opacity: 1;
+            text-shadow: 0 0 10px rgba(0, 242, 234, 0.5);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 0;
+            opacity: 0.6;
+            pointer-events: none;
+            /* Allow clicking through */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0, 242, 234, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 120px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            display: block;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: black;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 242, 234, 0.3);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 5;
+            background-color: transparent;
+            /* Allow 3D background to show through */
+        }
+
+        section:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, white, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Important Dates */
+        .dates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .date-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .date-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 242, 234, 0.1);
+        }
+
+        .date-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .date-val {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .date-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* Tracks */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .track-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+            z-index: 5;
+        }
+
+        .track-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .track-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .track-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 5, 16, 1), transparent);
+        }
+
+        .track-content {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+            margin-top: -50px;
+        }
+
+        .track-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .track-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Committee & Members */
+        .committee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .member-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .member-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .member-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 234, 0.3);
+        }
+
+        .member-name {
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .member-role {
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .member-affil {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Past Conferences */
+        .past-conf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .past-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .past-year {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.05);
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .past-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .past-card p {
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        /* Partners */
+        .partners-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .partner-logo {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+            opacity: 0.5;
+            transition: all 0.3s;
+            padding: 20px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 242, 234, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #020205;
+            padding: 80px 0 30px;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #64748b;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .designer-credit {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .past-conf-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(5, 5, 16, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 30px;
+                transform: translateY(-120%);
+                transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                border-bottom: 1px solid var(--border);
+            }
+
+            nav.active {
+                transform: translateY(0);
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+    <style>
+        .glow-logo {
+            filter: drop-shadow(0 0 10px rgba(0, 242, 234, 0.7));
+            transition: transform 0.3s;
+            height: 60px;
+            width: auto;
+        }
+
+        .glow-logo:hover {
+            transform: scale(1.1);
+        }
+
+        /* Conference Date Glow Animation */
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 15px rgba(0, 242, 234, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(0, 242, 234, 0.6), 0 0 10px rgba(255, 0, 80, 0.4);
+                border-color: var(--accent);
+            }
+
+            100% {
+                box-shadow: 0 0 15px rgba(0, 242, 234, 0.2);
+            }
+        }
+
+        .conference-date-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(5, 5, 20, 0.9), rgba(10, 10, 30, 0.9));
+            padding: 40px;
+            border: 2px solid var(--primary);
+            animation: pulseGlow 3s infinite ease-in-out;
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .conference-date-card .date-val {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, #00f2ea, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 234, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .reg-link-btn:hover {
+            background: var(--primary);
+            color: black;
+        }
+
+        /* Enhanced Committee Style */
+        .hex-member {
+            text-align: center;
+            position: relative;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .hex-member:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 242, 234, 0.15);
+        }
+
+        .hex-img-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            /* Circle for standard clean look, or clip-path for hex */
+            padding: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            box-shadow: 0 0 25px rgba(0, 242, 234, 0.3);
+            position: relative;
+        }
+
+        .hex-member:hover .hex-img-container {
+            animation: spinBorder 2s linear infinite;
+        }
+
+        @keyframes spinBorder {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hex-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #050510;
+            background-color: #050510;
+            /* Counter-rotate image so it stays upright if container spins - optional, but let's keep it simple for now and just pulse the container glow */
+        }
+
+        .hex-member:hover .hex-img-container {
+            animation: none;
+            /* Reset spin */
+            transform: scale(1.1);
+            transition: transform 0.3s;
+        }
+
+        .member-role {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+
+        /* Big Glowing Download Buttons */
+        .glow-download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 40px;
+            background: linear-gradient(90deg, rgba(5, 5, 20, 0.9), rgba(10, 10, 40, 0.9));
+            border: 2px solid var(--primary);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            box-shadow: 0 0 20px rgba(0, 242, 234, 0.2);
+            min-width: 300px;
+            margin: 10px;
+        }
+
+        .glow-download-btn i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .glow-download-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 242, 234, 0.6), 0 0 20px rgba(255, 0, 80, 0.4);
+            border-color: var(--accent);
+            background: linear-gradient(90deg, rgba(10, 10, 40, 0.9), rgba(20, 20, 60, 0.9));
+        }
+
+        .glow-download-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .glow-download-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Tree Style for Editorial Committee */
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .tree-stem {
+            width: 2px;
+            height: 40px;
+            background: var(--accent);
+            margin: 0 auto;
+        }
+
+        .tree-branch-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            padding-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Top Horizontal Bar */
+        .tree-branch-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            /* Span most of the width */
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .tree-branch-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            width: 2px;
+            height: 40px;
+            background: var(--accent);
+        }
+
+        .tree-node {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Vertical lines to nodes */
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            /* Reach up to the horizontal bar */
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background: var(--accent);
+            transform: translateX(-50%);
+        }
+
+        /* Improved Registration Button */
+        .reg-card-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #050510;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 242, 234, 0.3);
+            border: none;
+        }
+
+        .reg-card-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 242, 234, 0.5);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <!-- Updated Logo URL -->
+                    <img src="http://vau.ac.lk/wp-content/uploads/2021/08/University-of-Vavuniya-Logo-1024x1024.png"
+                        alt="University of Vavuniya">
+                    <div class="logo-text">
+                        <span>RCICT 2026</span>
+                        <span>University of Vavuniya</span>
+                    </div>
+                </a>
+
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#important-dates">Important Dates</a></li>
+                        <li><a href="#tracks">Tracks</a></li>
+                        <li><a href="#speakers">Speakers</a></li>
+                        <li><a href="#committee">Committee</a></li>
+                        <li><a href="#registration">Registration</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </nav>
+
+                <div style="margin-left: 20px;">
+                    <img src="https://fts.vau.ac.lk/rcaict2025/wp-content/uploads/2025/05/Conference-Logo-V4-03-size-change-292x300.png"
+                        alt="RCAICT Logo" class="glow-logo">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background Animation Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Canvas moved to body for global background -->
+        <div class="hero-content">
+            <h1><span>Research Conference on</span> Advances in Information and <br>Communication Technology</h1>
+
+            <!-- Conference Overview -->
+            <p>
+                The Research Conference on Advances in Information and Communication Technology aims to bring together
+                researchers, academics, industry professionals, and students to share knowledge, present innovative
+                research findings, and discuss emerging trends in ICT. The conference serves as a platform to promote
+                collaboration between academia and industry while encouraging high-quality research contributions.
+            </p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+
+            <br>
+
+            <a href="#important-dates" class="btn btn-primary">
+                <span>View Details</span> <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Important Dates Section -->
+    <section id="important-dates">
+        <div class="container">
+            <div class="section-title">
+                <h2>Important Dates</h2>
+                <p>Mark your calendars for these key deadlines</p>
+            </div>
+
+            <div class="dates-grid">
+                <div class="date-card">
+                    <div class="date-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="date-val">01 Mar 2026</div>
+                    <div class="date-label">Call for Papers Opens</div>
+                </div>
+                <div class="date-card" style="border-color: var(--secondary);">
+                    <div class="date-icon" style="color: var(--primary);"><i class="fas fa-file-upload"></i></div>
+                    <div class="date-val" style="color: var(--primary);">15 May 2026</div>
+                    <div class="date-label">Paper Submission Deadline</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-icon"><i class="fas fa-envelope-open-text"></i></div>
+                    <div class="date-val">10 Jun 2026</div>
+                    <div class="date-label">Notification of Acceptance</div>
+                </div>
+                <div class="date-card">
+                    <div class="date-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="date-val">01 Jul 2026</div>
+                    <div class="date-label">Camera Ready Submission</div>
+                </div>
+                <div class="date-card conference-date-card">
+                    <div class="date-icon"><i class="fas fa-calendar-star"
+                            style="font-size: 3rem; margin-bottom: 25px;"></i></div>
+                    <div class="date-val">24 July 2026</div>
+                    <div class="date-label" style="font-size: 1.2rem; letter-spacing: 4px; color: white;">Conference
+                        Date</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conference Tracks -->
+    <section id="tracks" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conference Tracks</h2>
+                <p>Exploring the frontiers of technology through diverse research themes</p>
+            </div>
+
+            <div class="tracks-grid">
+                <!-- AI -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=600"
+                        alt="AI" class="track-img">
+                    <div class="track-content">
+                        <h3>AI & ML Technologies</h3>
+                        <p>Focuses on intelligent systems, deep learning, natural language processing, computer vision,
+                            and real-world AI applications.</p>
+                    </div>
+                </div>
+
+                <!-- Network Security -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600"
+                        alt="Cyber Security" class="track-img">
+                    <div class="track-content">
+                        <h3>Network Technologies & Cyber Security</h3>
+                        <p>Covers network architectures, cloud computing, blockchain, ethical hacking, and cyber defense
+                            mechanisms.</p>
+                    </div>
+                </div>
+
+                <!-- Multimedia -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&q=80&w=600"
+                        alt="Gaming" class="track-img">
+                    <div class="track-content">
+                        <h3>Multimedia & Gaming Technologies</h3>
+                        <p>Includes game development, virtual reality, augmented reality, digital media processing, and
+                            interactive systems.</p>
+                    </div>
+                </div>
+
+                <!-- Software Systems -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&q=80&w=600"
+                        alt="Software" class="track-img">
+                    <div class="track-content">
+                        <h3>Software Systems Technologies</h3>
+                        <p>Addresses software engineering, system design, DevOps, microservices, and enterprise
+                            applications.</p>
+                    </div>
+                </div>
+
+                <!-- Sensor Tech -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=600"
+                        alt="Sensors" class="track-img">
+                    <div class="track-content">
+                        <h3>Sensor Technologies & Embedded Systems</h3>
+                        <p>Focuses on IoT, smart devices, sensor networks, robotics, and embedded computing platforms.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ICT Law -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=600"
+                        alt="Law" class="track-img">
+                    <div class="track-content">
+                        <h3>ICT Law</h3>
+                        <p>Covers cyber law, data protection, digital forensics, intellectual property, and legal
+                            frameworks for ICT.</p>
+                    </div>
+                </div>
+
+                <!-- Innovations -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=600"
+                        alt="Innovation" class="track-img">
+                    <div class="track-content">
+                        <h3>ICT Industry Innovations</h3>
+                        <p>Highlights startup innovations, digital transformation, industry case studies, and emerging
+                            ICT solutions.</p>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=600"
+                        alt="Education" class="track-img">
+                    <div class="track-content">
+                        <h3>ICT Education</h3>
+                        <p>Discusses e-learning technologies, curriculum development, educational data analytics, and
+                            teaching methodologies.</p>
+                    </div>
+                </div>
+
+                <!-- Business IT -->
+                <div class="track-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600"
+                        alt="Business IT" class="track-img">
+                    <div class="track-content">
+                        <h3>Business Information Technology</h3>
+                        <p>Focuses on enterprise resource planning, business intelligence, e-commerce strategies, and IT
+                            management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Keynote Speakers Section -->
+    <section id="speakers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keynote Speakers</h2>
+                <p>Learn from global experts in the field</p>
+            </div>
+
+            <div class="committee-grid">
+                <!-- Speaker 1 -->
+                <div class="member-card">
+                    <img src="https://api.research.unsw.edu.au/sites/default/files/images/profile/ProfAmbi87.jpg"
+                        alt="Speaker" class="member-img">
+                    <div class="member-name">Prof. Eliathamby Ambikairajah</div>
+                    <div class="member-role">Professor</div>
+                    <div class="member-affil">University of New South Wales, Australia</div>
+                </div>
+
+                <!-- Speaker 2 -->
+                <div class="member-card">
+                    <img src="https://people.ce.pdn.ac.lk/images/staff/academic-staff/roshan-ragel.jpg" alt="Speaker"
+                        class="member-img">
+                    <div class="member-name">Prof. Roshan G. Ragel</div>
+                    <div class="member-role">Professor</div>
+                    <div class="member-affil">University of Peradeniya, Sri Lanka</div>
+                </div>
+
+                <!-- Speaker 3 -->
+                <div class="member-card">
+                    <img src="https://cmb.ac.lk/wp-content/uploads/k-p-hewagamage.jpg" alt="Speaker" class="member-img">
+                    <div class="member-name">Sen. Prof. K.P. Hewagamage</div>
+                    <div class="member-role">Senior Professor</div>
+                    <div class="member-affil">University of Colombo School of Computing, Sri Lanka</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Committee Section (Relocated) -->
+    <section id="committee" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conference Committee</h2>
+                <p>The distinguished minds behind RCICT 2026</p>
+            </div>
+
+            <!-- Main Committee -->
+            <div class="committee-grid" style="justify-content: center; margin-bottom: 60px;">
+                <!-- Chair -->
+                <div class="hex-member">
+                    <div class="hex-img-container">
+                        <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2024/06/7.png" alt="Member"
+                            class="hex-img">
+                    </div>
+                    <div class="member-name">Mr. V. Senthooran</div>
+                    <div class="member-role">Conference Chair</div>
+                    <div class="member-affil">Dean, Faculty of Technological Studies</div>
+                </div>
+
+                <!-- Convener -->
+                <div class="hex-member">
+                    <div class="hex-img-container">
+                        <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2024/06/9.png" alt="Member"
+                            class="hex-img">
+                    </div>
+                    <div class="member-name">Ms. W. Pirunthavi</div>
+                    <div class="member-role">Convener</div>
+                    <div class="member-affil"></div>
+                </div>
+
+                <!-- Secretary (New) -->
+                <div class="hex-member">
+                    <div class="hex-img-container">
+                        <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2024/06/15.png" alt="Member"
+                            class="hex-img">
+                    </div>
+                    <div class="member-name">Ms. T. Amritha</div>
+                    <div class="member-role">Secretary</div>
+                    <div class="member-affil"></div>
+                </div>
+            </div>
+
+            <!-- Editorial Committee Tree -->
+            <div class="tree-container">
+                <div class="section-title" style="margin-bottom: 0;">
+                    <h3 style="font-size: 2rem; color: var(--accent);">Editorial Committee</h3>
+                </div>
+
+                <div class="tree-stem"></div> <!-- Connection from title to bar -->
+
+                <div class="tree-branch-wrapper">
+                    <!-- V. Vinoharan -->
+                    <div class="tree-node">
+                        <div class="hex-member">
+                            <div class="hex-img-container">
+                                <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2024/06/19.png" alt="Member"
+                                    class="hex-img">
+                            </div>
+                            <div class="member-name">Mr. V. Vinoharan</div>
+                            <div class="member-role">Editor</div>
+                            <div class="member-affil"></div>
+                        </div>
+                    </div>
+
+                    <!-- R. Sakuntharaj -->
+                    <div class="tree-node">
+                        <div class="hex-member">
+                            <div class="hex-img-container">
+                                <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2025/04/img001.jpg" alt="Member"
+                                    class="hex-img">
+                            </div>
+                            <div class="member-name">Mr. R. Sakuntharaj</div>
+                            <div class="member-role">Editor</div>
+                            <div class="member-affil"></div>
+                        </div>
+                    </div>
+
+                    <!-- P. Mayuran -->
+                    <div class="tree-node">
+                        <div class="hex-member">
+                            <div class="hex-img-container">
+                                <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2024/06/13.png" alt="Member"
+                                    class="hex-img">
+                            </div>
+                            <div class="member-name">Mr. P. Mayuran</div>
+                            <div class="member-role">Editor</div>
+                            <div class="member-affil"></div>
+                        </div>
+                    </div>
+
+                    <!-- K. Keerththana -->
+                    <div class="tree-node">
+                        <div class="hex-member">
+                            <div class="hex-img-container">
+                                <img src="https://fts.vau.ac.lk/dept/wp-content/uploads/2025/05/DP-13.png" alt="Member"
+                                    class="hex-img">
+                            </div>
+                            <div class="member-name">Ms. K. Keerththana</div>
+                            <div class="member-role">Editor</div>
+                            <div class="member-affil"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section (Redesigned) -->
+    <section id="registration">
+        <div class="container">
+            <div class="section-title">
+                <h2>Registration</h2>
+                <p>Secure your spot at RCICT 2026</p>
+                <div style="color: var(--accent); margin-top: 10px;">Deadline: August 18, 2025</div>
+            </div>
+
+            <!-- Fee Cards -->
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px;">
+                <!-- Local Presenters -->
+                <div class="price-card">
+                    <i class="fas fa-microphone-alt" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                    <h3 style="margin-top: 15px;">Local Presenters</h3>
+                    <div class="price-tag">LKR 2,000</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Per Paper</p>
+                    <a href="https://forms.gle/6VQFjTpMLoRN6fRr5" target="_blank" class="reg-card-btn">Register Now</a>
+                </div>
+
+                <!-- International Presenters -->
+                <div class="price-card"
+                    style="border-color: var(--primary); background: linear-gradient(145deg, rgba(0,242,234,0.05), transparent);">
+                    <i class="fas fa-globe-asia" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    <h3 style="margin-top: 15px;">International</h3>
+                    <div class="price-tag">LKR 5,000</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Per Paper / Presenter</p>
+                    <a href="https://forms.gle/6VQFjTpMLoRN6fRr5" target="_blank" class="reg-card-btn">Register Now</a>
+                </div>
+
+                <!-- Participants -->
+                <div class="price-card">
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: var(--accent);"></i>
+                    <h3 style="margin-top: 15px;">Participants</h3>
+                    <div class="price-tag">LKR 500</div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Local Attendee</p>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0; padding-top: 10px;">
+                        <span style="color: white; font-weight: 600;">LKR 2,500</span> <span
+                            style="font-size: 0.8rem;">International</span>
+                    </div>
+                    <a href="https://forms.gle/wrpCoLxXPTCPurvR9" target="_blank" class="reg-card-btn">Register Now</a>
+                </div>
+            </div>
+
+            <!-- Bank Details -->
+            <div class="glass-panel"
+                style="padding: 40px; max-width: 800px; margin: 0 auto 50px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px;">
+                <div style="flex: 1; min-width: 250px;">
+                    <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.5rem;">Bank Transfer Details
+                    </h3>
+                    <div style="margin-bottom: 15px;">
+                        <span
+                            style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Bank</span>
+                        <span style="font-size: 1.1rem; color: white;">People’s Bank, Vavuniya</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <span
+                            style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Account
+                            Name</span>
+                        <span style="font-size: 1.1rem; color: white;">University of Vavuniya</span>
+                    </div>
+                    <div>
+                        <span
+                            style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Account
+                            Number</span>
+                        <span
+                            style="font-size: 1.5rem; color: var(--accent); font-family: 'Playfair Display', serif; letter-spacing: 1px;">040-1-003-8-1640087</span>
+                    </div>
+                </div>
+                <div
+                    style="flex: 1; min-width: 250px; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 30px;">
+                    <i class="fas fa-info-circle"
+                        style="color: var(--primary); font-size: 1.5rem; margin-bottom: 15px;"></i>
+                    <p style="color: white; line-height: 1.6;">Please quote your <strong
+                            style="color: var(--secondary);">Paper ID</strong> in the description/remarks field of the
+                        bank slip when making payments.</p>
+                </div>
+            </div>
+
+            <!-- Downloads -->
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 30px; margin-top: 50px;">
+                <h3 style="color: white; margin-bottom: 20px; font-size: 1.5rem;">Downloads</h3>
+
+                <a href="https://docs.google.com/document/d/1skn-O-nnK_hEjbUk7HfYlMW4qzbk-LBs/edit?usp=sharing&ouid=118094823451236957072&rtpof=true&sd=true"
+                    target="_blank" class="glow-download-btn">
+                    <i class="fas fa-file-word"></i> Camera Ready Template
+                </a>
+
+                <a href="https://docs.google.com/document/d/1kGXfKAb5mHWPn9yRyEWQax9YTXyB1bjA/edit?usp=sharing&ouid=118094823451236957072&rtpof=true&sd=true"
+                    target="_blank" class="glow-download-btn">
+                    <i class="fas fa-file-alt"></i> Registration Form
+                </a>
+
+                <a href="https://docs.google.com/document/d/1HCWlZeOcs-Nq6_hCMbALlzXe-DHfB21t/edit?usp=sharing&ouid=118094823451236957072&rtpof=true&sd=true"
+                    target="_blank" class="glow-download-btn">
+                    <i class="fas fa-file-signature"></i> Author Declaration
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conference Partners -->
+    <section id="partners" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conference Partners</h2>
+                <p>We are proud to collaborate with leading organizations</p>
+            </div>
+
+            <div class="partners-container">
+                <div class="partner-logo">SLASSCOM</div>
+                <div class="partner-logo">IYKONS</div>
+                <div class="partner-logo">David Peis</div>
+                <div class="partner-logo">One Data</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch for any inquiries</p>
+            </div>
+
+            <div class="glass-panel" style="padding: 40px; text-align: center; max-width: 600px; margin: 0 auto;">
+                <div style="font-size: 2rem; margin-bottom: 20px;"><i class="fas fa-envelope-open"
+                        style="color: var(--primary);"></i></div>
+                <h3 style="color: white; margin-bottom: 10px;">General Inquiries</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">rcaict2025@vau.ac.lk</p>
+                <div style="font-size: 1.5rem; margin-bottom: 15px;"><i class="fas fa-phone"
+                        style="color: var(--secondary);"></i></div>
+                <p style="color: var(--text-muted);">+94 24 222 1234</p>
+                <p style="color: var(--text-muted); margin-top: 20px;">Faculty of Technological Studies, University of
+                    Vavuniya, Sri Lanka</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RCICT. All Rights Reserved.</p>
+
+                <img src="https://fts.vau.ac.lk/rcaict2025/wp-content/uploads/2025/05/Conference-Logo-V4-03-size-change-292x300.png"
+                    alt="RCAICT Logo" style="height: 50px; opacity: 0.8;">
+
+                <p class="designer-credit">Designed by: Cyber Bro</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Three.js Background Animation
+        const initThreeJS = () => {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050510, 0.002);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 2500; // Increased count
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 100; // Expanded range
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            // Material
+            const material = new THREE.PointsMaterial({
+                size: 0.18, // Slightly larger stars
+                color: 0x00f2ea,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, material);
+            scene.add(particlesMesh);
+
+            // Floating Geometry
+            const geoGeometry = new THREE.IcosahedronGeometry(2, 0);
+            const geoMaterial = new THREE.MeshBasicMaterial({ color: 0xff0050, wireframe: true, transparent: true, opacity: 0.3 });
+            const floatingGeo1 = new THREE.Mesh(geoGeometry, geoMaterial);
+            const floatingGeo2 = new THREE.Mesh(geoGeometry, new THREE.MeshBasicMaterial({ color: 0xffd700, wireframe: true, transparent: true, opacity: 0.3 }));
+
+            floatingGeo1.position.set(10, 5, -5);
+            floatingGeo2.position.set(-10, -5, -2);
+
+            scene.add(floatingGeo1);
+            scene.add(floatingGeo2);
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                targetX = mouseX * 0.002; // Increased sensitivity
+                targetY = mouseY * 0.002;
+
+                particlesMesh.rotation.y += 0.0015; // Faster rotation
+                particlesMesh.rotation.x += 0.0008;
+
+                particlesMesh.rotation.y += 0.08 * (targetX - particlesMesh.rotation.y); // More responsive
+                particlesMesh.rotation.x += 0.08 * (targetY - particlesMesh.rotation.x);
+
+                floatingGeo1.rotation.x += 0.01;
+                floatingGeo1.rotation.y += 0.01;
+                floatingGeo2.rotation.x -= 0.01;
+                floatingGeo2.rotation.y -= 0.01;
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Resize handle
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // Countdown Timer Logic
+        function initCountdown() {
+            const targetDate = new Date("July 24, 2026 00:00:00").getTime();
+
+            const timer = setInterval(function () {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.getElementById("countdown").innerHTML = "CONFERENCE STARTED";
+                }
+            }, 1000);
+        }
+
+        // Initialize things
+        document.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            initCountdown();
+
+            // GSAP Animations - check if loaded
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.from('.hero h1', {
+                    duration: 1,
+                    y: 50,
+                    opacity: 0,
+                    ease: 'power3.out',
+                    delay: 0.5
+                });
+
+                // IMPORTANT: Modified animation to ensure visibility is not stuck at 0
+                document.querySelectorAll('section').forEach(section => {
+                    gsap.from(section.querySelectorAll('.section-title, .track-card, .date-card, .member-card, .past-card'), {
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 95%', // Starts animation almost immediately when section enters viewport
+                            toggleActions: "play none none reverse" // Replays animation when scrolling back up
+                        },
+                        y: 50,
+                        rotationX: 45,
+                        scale: 0.9,
+                        opacity: 0,
+                        duration: 0.8,
+                        stagger: 0.1,
+                        ease: 'back.out(1.2)',
+                        clearProps: 'all' // Ensures no CSS remains stuck after animation
+                    });
+                });
+            } else {
+                console.warn('GSAP not loaded, animations disabled');
+            }
+        });
+
+        // Mobile Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        mobileToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            }
+        });
+
+        // Active Navigation Highlight
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('#mainNav ul li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Highlight when section is active in viewport (approx top third)
+                if (pageYOffset >= (sectionTop - 300)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (current && link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
